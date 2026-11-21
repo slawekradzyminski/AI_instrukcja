@@ -63,7 +63,7 @@ Postępuj zgodnie z instrukcją (sekcje 4–7):
 https://github.com/slawekradzyminski/AI_instrukcja/blob/master/AI_Instrukcja.md
 
 1. Sprawdź system operacyjny i co jest już zainstalowane: git, nvm, Node.js, Docker i Docker Compose.
-2. Doprowadź do stanu: Node.js 24 LTS (najlepiej przez nvm) oraz działający Docker z Docker Compose.
+2. Doprowadź do stanu: Node.js 24 (najlepiej przez nvm; nie 26, bo repozytorium testów wymaga 24) oraz działający Docker z Docker Compose.
    Jeśli Docker Desktop nie wchodzi w grę (np. licencja w firmie), użyj Rancher Desktop
    z silnikiem dockerd (moby) i wyłączonym Kubernetesem, tak jak opisuje sekcja 5.
 3. W bieżącym folderze sklonuj awesome-localstack i playwright-2026, jeśli ich jeszcze nie ma.
@@ -134,7 +134,7 @@ Poniższe sekcje opisują te same kroki ręcznie i przydają się jako punkt odn
 1. [Instalujemy GIT](#sekcja-git)
 2. [Wybieramy edytor kodu lub IDE](#sekcja-vscode)
 3. [Narzędzia AI do szkolenia](#sekcja-ai-tools)
-4. [Instalujemy aktualną wersję LTS Node.js (obecnie 24)](#sekcja-node)
+4. [Instalujemy Node.js 24](#sekcja-node)
    - [MacOS](#macos)
    - [Windows](#windows)
 5. [Pobranie i instalacja testowanej aplikacji + środowiska (Docker Desktop lub Rancher Desktop)](#sekcja-srodowisko)
@@ -257,13 +257,20 @@ ani logów udostępnianych innym osobom.
 Nawet gdy klient jest open-source lub ma plan Free, dostęp do modeli może być płatny albo ograniczony.
 
 <a id="sekcja-node"></a>
-# 4. Instalujemy aktualną wersję LTS Node.js (obecnie 24)
+# 4. Instalujemy Node.js 24
 
 Potrzebne do pracy z kodem testów.
 
 Gorąco polecam zainstalować `nvm` (Node Version Manager).
 To najwygodniejszy sposób zarządzania wersjami Node.js na komputerze.
-Na potrzeby szkolenia używamy tylko aktualnej wersji LTS Node.js (obecnie 24).
+Na potrzeby szkolenia używamy Node.js 24 (wersja LTS), bo tej wersji wymaga repozytorium `playwright-2026`.
+Nie instalujcie najnowszego LTS (od końca października 2026 jest to 26): `nvm install --lts` da wersję 26,
+a `npm ci` ostrzeże wtedy o nieobsługiwanej wersji Node.js. Po zainstalowaniu nvm wpiszcie:
+
+```bash
+nvm install 24
+nvm use 24
+```
 
 ## macOS
 

@@ -63,7 +63,7 @@ Follow this guide (sections 4–7):
 https://github.com/slawekradzyminski/AI_instrukcja/blob/master/AI_Instructions_EN.md
 
 1. Check my operating system and what is already installed: git, nvm, Node.js, Docker and Docker Compose.
-2. Get to this state: Node.js 24 LTS (preferably via nvm) and a working Docker with Docker Compose.
+2. Get to this state: Node.js 24 (preferably via nvm; not 26, because the test repository requires 24) and a working Docker with Docker Compose.
    If Docker Desktop is not an option (e.g. company licensing), use Rancher Desktop
    with the dockerd (moby) engine and Kubernetes disabled, as described in section 5.
 3. In the current folder, clone awesome-localstack and playwright-2026 if they are not there yet.
@@ -134,7 +134,7 @@ The sections below describe the same steps manually and serve as a reference.
 1. [Install Git](#git-section)
 2. [Choose a Code Editor or IDE](#vscode-section)
 3. [AI tools for the training](#ai-tools-section)
-4. [Install the current Node.js LTS version (currently 24)](#node-section)
+4. [Install Node.js 24](#node-section)
    - [macOS](#macos)
    - [Windows](#windows)
 5. [Download and install the tested app + environment (Docker Desktop or Rancher Desktop)](#environment-section)
@@ -257,13 +257,20 @@ or logs shared with other people.
 Even when the client is open source or has a Free plan, model access may still be paid or limited.
 
 <a id="node-section"></a>
-# 4. Install the Current Node.js LTS Version (Currently 24)
+# 4. Install Node.js 24
 
 Node.js is required for the test code.
 
 I strongly recommend installing `nvm` (Node Version Manager).
 It is the most convenient way to manage Node.js versions on your computer.
-For the training, use only the current Node.js LTS version, which is currently 24.
+For the training, use Node.js 24 (an LTS version), because the `playwright-2026` repository requires it.
+Do not install the newest LTS (26 since late October 2026): `nvm install --lts` gives you 26,
+and `npm ci` then warns about an unsupported Node.js version. After installing nvm, run:
+
+```bash
+nvm install 24
+nvm use 24
+```
 
 ## macOS
 

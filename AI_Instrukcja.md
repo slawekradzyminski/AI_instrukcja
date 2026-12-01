@@ -368,7 +368,8 @@ Za tą bramką dostępne są:
 - API powiadomień (webhooki, skrzynki webhooków, e-maile o zamówieniach) obsługiwane przez `notification-service`
 - API dostaw (kurier, śledzenie dostawy zamówienia) obsługiwane przez `delivery-service`;
   we frontendzie to strony `/deliveries` i `/orders/:id/delivery`
-- API asystenta LLM pod `/api/v1/ollama/...` obsługiwane przez `llm-service`
+- generowanie i czat LLM (`/api/v1/ollama/generate`, `/api/v1/ollama/chat`, `/api/v1/ollama/chat/tools...`)
+  obsługiwane przez `llm-service`; pozostałe ścieżki `/api/v1/ollama/...` nadal obsługuje backend
 - dokumentacja techniczna i biznesowa (wiki) pod `/docs/`
 - Swagger UI
 - obrazy produktów pod `/images/...`

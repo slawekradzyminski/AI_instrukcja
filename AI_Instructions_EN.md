@@ -368,7 +368,8 @@ Behind this gateway you have:
 - notifications API (webhooks, webhook inboxes, order emails) served by `notification-service`
 - deliveries API (courier, order delivery tracking) served by `delivery-service`;
   in the frontend these are the `/deliveries` and `/orders/:id/delivery` pages
-- LLM assistant API under `/api/v1/ollama/...` served by `llm-service`
+- LLM generation and chat (`/api/v1/ollama/generate`, `/api/v1/ollama/chat`, `/api/v1/ollama/chat/tools...`)
+  served by `llm-service`; other `/api/v1/ollama/...` paths are still served by the backend
 - technical and business documentation (wiki) under `/docs/`
 - Swagger UI
 - product images under `/images/...`

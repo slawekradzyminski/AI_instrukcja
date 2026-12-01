@@ -1,7 +1,7 @@
 # Playwright and AI Training Environment Setup
 
 Below you will find organizational information and the current environment setup guide for the training.
-This guide was verified on November 15, 2026 with the `playwright-2026` repository
+This guide was verified on December 1, 2026 with the `playwright-2026` repository
 and the lightweight `awesome-localstack` profile running locally.
 Please prepare carefully. If you run into technical issues, do not worry.
 We will solve all problems together during the training.
@@ -16,12 +16,12 @@ A personal computer with full administrator privileges gives more flexibility wh
 **Your environment is ready when `npx playwright test` in the `playwright-2026` folder ends with `11 passed`.**
 Everything below leads to that one result.
 
-- **When:** at least a few days before the training. Docker images and the browser are about 1.2 GB to download,
+- **When:** at least a few days before the training. Docker images and the browser are about 0.7 GB to download,
   and possible issues (Docker licence, permissions, proxy) are easier to solve without time pressure.
 - **How long:** usually 30–60 minutes, often less with an AI agent.
 - **What you need:**
   - macOS, Windows 10/11 (with WSL 2) or Linux, ideally with administrator rights;
-  - at least 8 GB of RAM in the computer (16 GB is comfortable), of which you should give Docker about 4 GB (the training stack itself uses less than 1 GB);
+  - at least 8 GB of RAM in the computer (16 GB is comfortable), of which you should give Docker about 4 GB (the training stack itself uses about 200 MB);
   - about 5 GB of free disk space;
   - free ports `8081` and `11434`.
 - **Docker Desktop or Rancher Desktop:** both work. If Docker Desktop requires a paid licence at your company,
@@ -407,7 +407,7 @@ Expected result:
 Useful browser URLs:
 
 - app: `http://localhost:8081/login`
-- Swagger: `http://localhost:8081/swagger-ui/index.html` (definitions: backend, warehouse, payments)
+- Swagger: `http://localhost:8081/swagger-ui/index.html` (definitions: backend, warehouse, payments, notifications)
 - documentation wiki: `http://localhost:8081/docs/`
 
 In Windows PowerShell, use `curl.exe` instead of `curl` if the name is intercepted

@@ -366,6 +366,10 @@ Behind this gateway you have:
 - warehouse API (shipments, parcel tracking, returns, purchasing) served by `warehouse-service`
 - payments API (test cards, 3-D Secure, refunds) served by `payment-service`
 - notifications API (webhooks, webhook inboxes, order emails) served by `notification-service`
+- deliveries API (courier, order delivery tracking) served by `delivery-service`;
+  in the frontend these are the `/deliveries` and `/orders/:id/delivery` pages
+- LLM generation and chat (`/api/v1/ollama/generate`, `/api/v1/ollama/chat`, `/api/v1/ollama/chat/tools...`)
+  served by `llm-service`; other `/api/v1/ollama/...` paths are still served by the backend
 - technical and business documentation (wiki) under `/docs/`
 - Swagger UI
 - product images under `/images/...`
@@ -388,6 +392,7 @@ curl -i http://localhost:8081/images/iphone.png
 curl -i http://localhost:8081/warehouse/v3/api-docs
 curl -i http://localhost:8081/payment/v3/api-docs
 curl -i http://localhost:8081/notification/v3/api-docs
+curl -i http://localhost:8081/delivery/v3/api-docs
 curl -i http://localhost:8081/docs/
 curl -i -X POST http://localhost:11434/api/generate \
   -H 'Content-Type: application/json' \
@@ -396,10 +401,10 @@ curl -i -X POST http://localhost:11434/api/generate \
 
 Expected result:
 
-- the `backend`, `docs`, `frontend`, `gateway`, `notification-service`, `ollama-mock`, `payment-service`, `postgres` and `warehouse-service` services are in the `Up` state
+- the `backend`, `delivery-service`, `docs`, `frontend`, `gateway`, `llm-service`, `notification-service`, `ollama-mock`, `payment-service`, `postgres` and `warehouse-service` services are in the `Up` state
 - the one-shot `postgres-roles` container shows `Exited (0)` — that is correct, it stops after preparing the database
 - the login page returns `200`
-- OpenAPI returns `200` (backend, warehouse, payments and notifications)
+- OpenAPI returns `200` (backend, warehouse, payments, notifications and deliveries)
 - the documentation wiki returns `200`
 - the product image returns `200`
 - the mock LLM returns `200`
@@ -407,7 +412,7 @@ Expected result:
 Useful browser URLs:
 
 - app: `http://localhost:8081/login`
-- Swagger: `http://localhost:8081/swagger-ui/index.html` (definitions: backend, warehouse, payments, notifications)
+- Swagger: `http://localhost:8081/swagger-ui/index.html` (definitions: Backend, Payment service, Warehouse service, Notification service, Delivery service)
 - documentation wiki: `http://localhost:8081/docs/`
 
 In Windows PowerShell, use `curl.exe` instead of `curl` if the name is intercepted
@@ -425,8 +430,8 @@ If something is still starting, check logs first:
 
 ```bash
 docker compose -f lightweight-docker-compose.yml logs -f backend gateway
-docker compose -f lightweight-docker-compose.yml logs -f ollama-mock
-docker compose -f lightweight-docker-compose.yml logs -f postgres warehouse-service payment-service notification-service
+docker compose -f lightweight-docker-compose.yml logs -f ollama-mock llm-service
+docker compose -f lightweight-docker-compose.yml logs -f postgres warehouse-service payment-service notification-service delivery-service
 ```
 
 The database runs in memory, so after `docker compose -f lightweight-docker-compose.yml down` and another `up -d`

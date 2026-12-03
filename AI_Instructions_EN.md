@@ -23,7 +23,7 @@ Everything below leads to that one result.
   - macOS, Windows 10/11 (with WSL 2) or Linux, ideally with administrator rights;
   - at least 8 GB of RAM in the computer (16 GB is comfortable), of which you should give Docker about 4 GB (the training stack itself uses about 200 MB);
   - about 5 GB of free disk space;
-  - free ports `8081` and `11434`.
+  - free ports `8081`, `11434` and `15432` (the last one is the database, reachable only from your own computer).
 - **Docker Desktop or Rancher Desktop:** both work. If Docker Desktop requires a paid licence at your company,
   choose Rancher Desktop ([section 5](#environment-section)).
 - **If Docker cannot run at all:** you can run the tests against the shared training environment
@@ -371,9 +371,11 @@ Behind this gateway you have:
 - LLM generation and chat (`/api/v1/ollama/generate`, `/api/v1/ollama/chat`, `/api/v1/ollama/chat/tools...`)
   served by `llm-service`; other `/api/v1/ollama/...` paths are still served by the backend
 - technical and business documentation (wiki) under `/docs/`
+- a read-only database viewer in the browser (pgweb) under `/db/`
 - Swagger UI
 - product images under `/images/...`
 - mock LLM on a separate port `11434`
+- the PostgreSQL database for clients such as DBeaver on `127.0.0.1:15432`
 
 For a more detailed lightweight-profile walkthrough, URLs, and verification steps, use:
 
@@ -394,6 +396,7 @@ curl -i http://localhost:8081/payment/v3/api-docs
 curl -i http://localhost:8081/notification/v3/api-docs
 curl -i http://localhost:8081/delivery/v3/api-docs
 curl -i http://localhost:8081/docs/
+curl -i http://localhost:8081/db/api/info
 curl -i -X POST http://localhost:11434/api/generate \
   -H 'Content-Type: application/json' \
   -d '{"model":"qwen3.5:2b","prompt":"hello"}'
@@ -401,11 +404,12 @@ curl -i -X POST http://localhost:11434/api/generate \
 
 Expected result:
 
-- the `backend`, `delivery-service`, `docs`, `frontend`, `gateway`, `llm-service`, `notification-service`, `ollama-mock`, `payment-service`, `postgres` and `warehouse-service` services are in the `Up` state
-- the one-shot `postgres-roles` container shows `Exited (0)` — that is correct, it stops after preparing the database
+- the `backend`, `delivery-service`, `docs`, `frontend`, `gateway`, `llm-service`, `notification-service`, `ollama-mock`, `payment-service`, `pgweb`, `postgres` and `warehouse-service` services are in the `Up` state
+- the one-shot `postgres-roles` and `db-tester-role` containers show `Exited (0)` — that is correct, they stop after preparing the database
 - the login page returns `200`
 - OpenAPI returns `200` (backend, warehouse, payments, notifications and deliveries)
 - the documentation wiki returns `200`
+- the database viewer (`/db/api/info`) returns `200` with JSON naming the pgweb version
 - the product image returns `200`
 - the mock LLM returns `200`
 
@@ -414,6 +418,12 @@ Useful browser URLs:
 - app: `http://localhost:8081/login`
 - Swagger: `http://localhost:8081/swagger-ui/index.html` (definitions: Backend, Payment service, Warehouse service, Notification service, Delivery service)
 - documentation wiki: `http://localhost:8081/docs/`
+- database (pgweb, read-only): `http://localhost:8081/db/`
+
+You can also open the database with your own client (DBeaver, DataGrip, `psql`): host `127.0.0.1`, port `15432`,
+database `testdb`, login `tester` / `tester` (read-only) or `postgres` / `postgres` (full rights).
+Client setup, table diagrams and ready-made queries:
+[Database for testers](https://awesome.byst.re/docs/testers/database/) in the wiki.
 
 In Windows PowerShell, use `curl.exe` instead of `curl` if the name is intercepted
 by a PowerShell alias.
@@ -498,10 +508,12 @@ If the agent gives up too, here are the most common causes:
 
 - **`docker: command not found` after installing Rancher Desktop** — check that Preferences → Container Engine
   is set to **dockerd (moby)**, then open a new terminal (or restart the computer).
-- **A port is already in use (`port is already allocated`)** — another application already uses `8081` or `11434`.
+- **A port is already in use (`port is already allocated`)** — another application already uses `8081`, `11434` or `15432`.
   Most often it is a locally installed **Ollama** (port `11434`) or another Docker project.
   Stop it for the training or check what uses the port:
   `lsof -i :11434` (macOS/Linux) or `netstat -ano | findstr 11434` (Windows).
+  The database port can be moved without stopping anything else:
+  `DB_HOST_PORT=25432 docker compose -f lightweight-docker-compose.yml up -d`.
 - **Images do not download (timeout, certificate error)** — this is often a company VPN or proxy.
   Try without the VPN or on a private network.
 - **A container keeps restarting or a service never becomes ready** — give Docker more memory (at least 4 GB)

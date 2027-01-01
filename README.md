@@ -13,7 +13,7 @@ Instrukcje przygotowania środowiska do szkolenia z testowania:
 
 Aktualne repozytoria używane na szkoleniu:
 
-- [playwright-2026](https://github.com/slawekradzyminski/playwright-2026) — testy API i UI
+- [playwright-2027](https://github.com/slawekradzyminski/playwright-2027) — testy API i UI
 - [awesome-localstack](https://github.com/slawekradzyminski/awesome-localstack) — lokalne środowisko aplikacji
 
 Konfiguracja została zweryfikowana 1 grudnia 2026 r. z Node.js 24 LTS,

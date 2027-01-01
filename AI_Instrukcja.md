@@ -13,7 +13,7 @@ Prywatny komputer z pełnymi uprawnieniami administratora daje większą elastyc
 
 ## W skrócie
 
-**Środowisko jest gotowe, gdy w folderze `playwright-2026` komenda `npx playwright test` kończy się wynikiem `11 passed`.**
+**Środowisko jest gotowe, gdy w folderze `playwright-2027` komenda `npx playwright test` kończy się wynikiem `11 passed`.**
 Wszystko poniżej prowadzi do tego jednego wyniku.
 
 - **Kiedy:** najpóźniej kilka dni przed szkoleniem. Pobieranie obrazów Dockera i przeglądarki to około 0,7 GB,
@@ -66,11 +66,11 @@ https://github.com/slawekradzyminski/AI_instrukcja/blob/master/AI_Instrukcja.md
 2. Doprowadź do stanu: Node.js 24 (najlepiej przez nvm; nie 26, bo repozytorium testów wymaga 24) oraz działający Docker z Docker Compose.
    Jeśli Docker Desktop nie wchodzi w grę (np. licencja w firmie), użyj Rancher Desktop
    z silnikiem dockerd (moby) i wyłączonym Kubernetesem, tak jak opisuje sekcja 5.
-3. W bieżącym folderze sklonuj awesome-localstack i playwright-2026, jeśli ich jeszcze nie ma.
+3. W bieżącym folderze sklonuj awesome-localstack i playwright-2027, jeśli ich jeszcze nie ma.
 4. W awesome-localstack uruchom lekki profil
    (docker compose -f lightweight-docker-compose.yml up -d)
    i wykonaj wszystkie sprawdzenia z sekcji 6.
-5. W playwright-2026 uruchom: npm ci, npx playwright install chromium, npx playwright test.
+5. W playwright-2027 uruchom: npm ci, npx playwright install chromium, npx playwright test.
    Oczekiwany wynik: 11 passed.
 6. Jeśli lokalnego Dockera nie da się uruchomić, nie poddawaj się: przełącz testy na wspólne
    środowisko według sekcji „Plan B” i uruchom je ponownie.
@@ -118,7 +118,7 @@ Warto je zachować na wypadek pytań na szkoleniu.
 
 Poza teorią podczas szkolenia będziemy pracować na projekcie:
 
-- [https://github.com/slawekradzyminski/playwright-2026](https://github.com/slawekradzyminski/playwright-2026)
+- [https://github.com/slawekradzyminski/playwright-2027](https://github.com/slawekradzyminski/playwright-2027)
 
 Tutaj jest środowisko aplikacyjne, na którym będziemy pracować:
 
@@ -168,7 +168,7 @@ Linki do pobrania — wystarczy jedno z tych narzędzi:
 - [WebStorm (JetBrains)](https://www.jetbrains.com/webstorm/download/)
 - [Cursor](https://cursor.com/download)
 
-Po pobraniu repozytorium z testami otwórzcie w wybranym edytorze cały folder `playwright-2026`.
+Po pobraniu repozytorium z testami otwórzcie w wybranym edytorze cały folder `playwright-2027`.
 W VS Code służy do tego **File → Open Folder…** (Plik → Otwórz folder…). Wbudowany terminal (**Terminal → New Terminal**) pozwoli uruchamiać komendy i testy z dalszej części instrukcji. W innym IDE użyjcie odpowiednich opcji lub osobnego terminala.
 
 <a id="sekcja-ai-tools"></a>
@@ -263,7 +263,7 @@ Potrzebne do pracy z kodem testów.
 
 Gorąco polecam zainstalować `nvm` (Node Version Manager).
 To najwygodniejszy sposób zarządzania wersjami Node.js na komputerze.
-Na potrzeby szkolenia używamy Node.js 24 (wersja LTS), bo tej wersji wymaga repozytorium `playwright-2026`.
+Na potrzeby szkolenia używamy Node.js 24 (wersja LTS), bo tej wersji wymaga repozytorium `playwright-2027`.
 Nie instalujcie najnowszego LTS (od końca października 2026 jest to 26): `nvm install --lts` da wersję 26,
 a `npm ci` ostrzeże wtedy o nieobsługiwanej wersji Node.js. Po zainstalowaniu nvm wpiszcie:
 
@@ -451,8 +451,8 @@ aplikacja wraca do danych startowych. Wasze zmiany (rejestracje, zamówienia) zn
 # 7. Pobranie repozytorium z testami
 
 ```bash
-git clone https://github.com/slawekradzyminski/playwright-2026
-cd playwright-2026
+git clone https://github.com/slawekradzyminski/playwright-2027
+cd playwright-2027
 ```
 
 Uruchamiamy:
@@ -475,7 +475,7 @@ Aktualny endpoint logowania API używany w testach to:
 
 - `http://localhost:8081/api/v1/users/signin`
 
-Adres aplikacji jest ustawiony w pliku `.env` w repozytorium `playwright-2026`
+Adres aplikacji jest ustawiony w pliku `.env` w repozytorium `playwright-2027`
 (`APP_BASE_URL=http://localhost:8081`).
 
 <a id="sekcja-plan-b"></a>
@@ -484,7 +484,7 @@ Adres aplikacji jest ustawiony w pliku `.env` w repozytorium `playwright-2026`
 Jeśli mimo prób lokalny Docker nie działa (np. blokady na komputerze służbowym), nie odpuszczajcie przygotowania.
 Testy można uruchomić na wspólnym środowisku szkoleniowym z tą samą aplikacją:
 
-1. W repozytorium `playwright-2026` otwórzcie plik `.env`.
+1. W repozytorium `playwright-2027` otwórzcie plik `.env`.
 2. Zmieńcie adres na:
 
    ```dotenv
